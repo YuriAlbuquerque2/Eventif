@@ -1,0 +1,16 @@
+services:
+  db:
+    image: mysql:8.4
+    container_name: eventif-db
+    environment:
+      MYSQL_DATABASE: eventif
+      MYSQL_USER: eventif
+      MYSQL_PASSWORD: eventif123
+      MYSQL_ROOT_PASSWORD: root123
+    ports:
+      - "3307:3306"
+    volumes:
+      - eventif-data:/var/lib/mysql
+
+volumes:
+  eventif-data:
