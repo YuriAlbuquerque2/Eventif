@@ -1,10 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>EventIF</title>
-</head>
+<head th:replace="~{fragments/layout :: head('Início')}"></head>
 <body>
-<h1 th:text="${mensagem}">Texto de exemplo</h1>
+<div th:replace="~{fragments/layout :: cabecalho}"></div>
+
+<main class="container mt-4">
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <h1 th:text="${mensagem}">EventIF está no ar!</h1>
+</main>
+
+<div th:replace="~{fragments/layout :: rodape}"></div>
 </body>
 </html>

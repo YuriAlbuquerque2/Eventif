@@ -3,7 +3,7 @@ package br.edu.ifce.eventif.config;
 import br.edu.ifce.eventif.model.*;
 import br.edu.ifce.eventif.repository.*;
 import org.springframework.boot.CommandLineRunner;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
@@ -16,15 +16,18 @@ public class DataLoader implements CommandLineRunner {
     private final UsuarioRepository usuarioRepository;
     private final CategoriaRepository categoriaRepository;
     private final EventoRepository eventoRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public DataLoader(PerfilRepository perfilRepository,
                       UsuarioRepository usuarioRepository,
                       CategoriaRepository categoriaRepository,
-                      EventoRepository eventoRepository) {
+                      EventoRepository eventoRepository,
+                      PasswordEncoder passwordEncoder) {
         this.perfilRepository = perfilRepository;
         this.usuarioRepository = usuarioRepository;
         this.categoriaRepository = categoriaRepository;
         this.eventoRepository = eventoRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
@@ -85,7 +88,7 @@ public class DataLoader implements CommandLineRunner {
             Usuario u = new Usuario();
             u.setNome(nome);
             u.setEmail(email);
-            u.setSenha(new BCryptPasswordEncoder().encode(senha));
+            u.setSenha(passwordEncoder.encode(senha));
             u.setAtivo(true);
             u.getPerfis().add(perfil);
             return usuarioRepository.save(u);
