@@ -1,0 +1,14 @@
+package br.edu.ifce.eventif.repository;
+
+import br.edu.ifce.eventif.model.Atividade;
+import br.edu.ifce.eventif.model.Inscricao;
+import br.edu.ifce.eventif.model.Usuario;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+
+public interface InscricaoRepository extends JpaRepository<Inscricao, Long> {
+    List<Inscricao> findByUsuarioOrderByDataHoraDesc(Usuario usuario);
+    List<Inscricao> findByAtividade(Atividade atividade);
+    boolean existsByUsuarioAndAtividade(Usuario usuario, Atividade atividade);
+    long countByAtividade(Atividade atividade);
+}
