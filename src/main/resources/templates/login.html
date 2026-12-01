@@ -6,6 +6,7 @@
 
 <main class="container mt-4" style="max-width: 420px;">
     <h2 class="mb-3">Entrar</h2>
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
 
     <div class="alert alert-danger" th:if="${param.erro}">Email ou senha inválidos.</div>
     <div class="alert alert-success" th:if="${param.logout}">Você saiu da sua conta.</div>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Categorias')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: cabecalho}"></div>
+
+<main class="container mt-4">
+    <h2 class="mb-3">Categorias</h2>
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+
+    <form th:action="@{/admin/categorias/salvar}" th:object="${categoria}" method="post" class="row g-2 mb-4">
+        <input type="hidden" th:field="*{id}">
+        <div class="col-md-6">
+            <input type="text" class="form-control" th:field="*{nome}" placeholder="Nome da categoria"
+                   th:classappend="${#fields.hasErrors('nome')} ? 'is-invalid'">
+            <div class="invalid-feedback" th:errors="*{nome}"></div>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary"
+                    th:text="*{id == null} ? 'Adicionar' : 'Salvar alterações'">Adicionar</button>
+            <a class="btn btn-outline-secondary" th:if="*{id != null}" th:href="@{/admin/categorias}">Cancelar</a>
+        </div>
+    </form>
+
+    <table class="table table-striped align-middle">
+        <thead>
+        <tr><th>#</th><th>Nome</th><th class="text-end">Ações</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${categorias}">
+            <td th:text="${c.id}">1</td>
+            <td th:text="${c.nome}">Nome</td>
+            <td class="text-end">
+                <a class="btn btn-sm btn-outline-primary" th:href="@{/admin/categorias/{id}/editar(id=${c.id})}">Editar</a>
+                <form th:action="@{/admin/categorias/{id}/excluir(id=${c.id})}" method="post" class="d-inline"
+                      onsubmit="return confirm('Excluir esta categoria?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(categorias)}">
+            <td colspan="3" class="text-center text-muted">Nenhuma categoria cadastrada.</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+<div th:replace="~{fragments/layout :: rodape}"></div>
+</body>
+</html>

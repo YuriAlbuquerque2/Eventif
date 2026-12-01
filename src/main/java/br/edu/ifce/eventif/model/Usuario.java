@@ -34,6 +34,10 @@ public class Usuario {
             inverseJoinColumns = @JoinColumn(name = "perfil_id"))
     private Set<Perfil> perfis = new HashSet<>();
 
+    public boolean temPerfil(String nomePerfil) {
+        return perfis.stream().anyMatch(p -> p.getNome().equals(nomePerfil));
+    }
+
     public Long getId() {
         return id;
     }

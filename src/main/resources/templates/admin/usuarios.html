@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Usuários')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: cabecalho}"></div>
+
+<main class="container mt-4">
+    <h2 class="mb-3">Usuários</h2>
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+
+    <table class="table table-striped align-middle">
+        <thead>
+        <tr><th>Nome</th><th>Email</th><th>Perfil</th><th class="text-end">Ações</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="u : ${usuarios}">
+            <td th:text="${u.nome}">Nome</td>
+            <td th:text="${u.email}">email</td>
+            <td>
+                <span class="badge bg-secondary me-1" th:each="p : ${u.perfis}"
+                      th:text="${#strings.replace(p.nome, 'ROLE_', '')}">PERFIL</span>
+            </td>
+            <td class="text-end">
+                <form th:if="${u.temPerfil('ROLE_ORGANIZADOR')}"
+                      th:action="@{/admin/usuarios/{id}/retirar-organizador(id=${u.id})}" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-outline-warning">Retirar organizador</button>
+                </form>
+                <form th:if="${!u.temPerfil('ROLE_ORGANIZADOR') and !u.temPerfil('ROLE_ADMIN')}"
+                      th:action="@{/admin/usuarios/{id}/conceder-organizador(id=${u.id})}" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-outline-success">Tornar organizador</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+<div th:replace="~{fragments/layout :: rodape}"></div>
+</body>
+</html>
