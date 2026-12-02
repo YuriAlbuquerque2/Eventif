@@ -6,12 +6,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="${titulo} + ' - EventIF'">EventIF</title>
+    <script>
+        (function () {
+            var escuro = window.matchMedia('(prefers-color-scheme: dark)');
+            function aplicar(tema) {
+                document.documentElement.setAttribute('data-bs-theme', tema);
+            }
+            aplicar(localStorage.getItem('tema') || (escuro.matches ? 'dark' : 'light'));
+            escuro.addEventListener('change', function (e) {
+                if (!localStorage.getItem('tema')) {
+                    aplicar(e.matches ? 'dark' : 'light');
+                }
+            });
+            window.alternarTema = function () {
+                var atual = document.documentElement.getAttribute('data-bs-theme');
+                var novo = atual === 'dark' ? 'light' : 'dark';
+                localStorage.setItem('tema', novo);
+                aplicar(novo);
+            };
+        })();
+    </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/css/eventif.css}" rel="stylesheet">
 </head>
 
 <body>
 
-<nav th:fragment="cabecalho" class="navbar navbar-expand-lg navbar-dark bg-primary">
+<nav th:fragment="cabecalho" class="navbar navbar-expand-lg navbar-eventif" data-bs-theme="dark">
     <div class="container">
         <a class="navbar-brand" th:href="@{/}">EventIF</a>
         <ul class="navbar-nav me-auto">
@@ -31,6 +52,11 @@
                 <a class="nav-link" th:href="@{/admin/usuarios}">Usuários</a>
             </li>
         </ul>
+
+        <button type="button" class="btn btn-outline-light btn-sm me-3" onclick="alternarTema()"
+                title="Alternar tema claro/escuro">
+            <span class="icone-lua">🌙</span><span class="icone-sol">☀️</span>
+        </button>
 
         <div class="d-flex align-items-center" sec:authorize="isAnonymous()">
             <a class="btn btn-outline-light btn-sm me-2" th:href="@{/login}">Entrar</a>
@@ -53,7 +79,7 @@
     <div class="alert alert-danger" th:if="${erro}" th:text="${erro}"></div>
 </div>
 
-<footer th:fragment="rodape" class="text-center text-muted py-4 mt-5 border-top">
+<footer th:fragment="rodape" class="text-center text-body-secondary py-4 mt-5 border-top">
     <small>&copy; 2026 EventIF - IFCE Campus Maracanaú</small>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </footer>

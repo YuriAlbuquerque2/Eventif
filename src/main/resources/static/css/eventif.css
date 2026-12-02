@@ -1,0 +1,45 @@
+:root {
+    --bs-primary: #77169b;
+    --bs-primary-rgb: 119, 22, 155;
+    --bs-link-color: #77169b;
+    --bs-link-color-rgb: 119, 22, 155;
+    --bs-link-hover-color: #561070;
+    --bs-link-hover-color-rgb: 86, 16, 112;
+}
+
+html[data-bs-theme="dark"] {
+    --bs-link-color: #c78ae0;
+    --bs-link-color-rgb: 199, 138, 224;
+    --bs-link-hover-color: #dcaeee;
+    --bs-link-hover-color-rgb: 220, 174, 238;
+}
+
+.btn-primary {
+    --bs-btn-bg: #77169b;
+    --bs-btn-border-color: #77169b;
+    --bs-btn-hover-bg: #651383;
+    --bs-btn-hover-border-color: #5e1279;
+    --bs-btn-active-bg: #5e1279;
+    --bs-btn-active-border-color: #561070;
+    --bs-btn-disabled-bg: #77169b;
+    --bs-btn-disabled-border-color: #77169b;
+}
+
+/* campos de formulário: contorno roxo ao receber foco */
+.form-control:focus,
+.form-select:focus {
+    border-color: #b86fd6;
+    box-shadow: 0 0 0 0.25rem rgba(119, 22, 155, 0.25);
+}
+
+.navbar-eventif {
+    background-color: #77169b;
+}
+
+html[data-bs-theme="dark"] .navbar-eventif {
+    background-color: #3b0f4f;
+}
+
+/* botão de tema: mostra a lua no modo claro e o sol no modo escuro */
+html[data-bs-theme="light"] .icone-sol { display: none; }
+html[data-bs-theme="dark"] .icone-lua { display: none; }
