@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Página não encontrada')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: cabecalho}"></div>
+
+<main class="container mt-4 text-center">
+    <h1 class="display-4" th:text="${status}">404</h1>
+    <p class="lead">Não foi possível encontrar o que você procura.</p>
+    <a class="btn btn-primary" th:href="@{/}">Voltar ao início</a>
+</main>
+
+<div th:replace="~{fragments/layout :: rodape}"></div>
+</body>
+</html>

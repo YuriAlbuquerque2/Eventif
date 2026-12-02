@@ -14,4 +14,5 @@ public interface EventoRepository extends JpaRepository<Evento, Long> {
     Page<Evento> findByStatusAndCategoriaId(StatusEvento status, Long categoriaId, Pageable pageable);
     List<Evento> findByOrganizador(Usuario organizador);
     boolean existsByCategoriaId(Long categoriaId);
+    List<Evento> findByOrganizadorOrderByDataInicioDesc(Usuario organizador);
 }

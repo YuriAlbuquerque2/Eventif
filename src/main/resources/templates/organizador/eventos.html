@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Meus eventos')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: cabecalho}"></div>
+
+<main class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Meus eventos</h2>
+        <a class="btn btn-primary" th:href="@{/organizador/eventos/novo}">Novo evento</a>
+    </div>
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+            <tr>
+                <th>Título</th><th>Categoria</th><th>Período</th><th>Status</th><th class="text-end">Ações</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="e : ${eventos}">
+                <td th:text="${e.titulo}">Título</td>
+                <td th:text="${e.categoria.nome}">Categoria</td>
+                <td>
+                    <span th:text="${#temporals.format(e.dataInicio, 'dd/MM/yyyy')}">01/01/2026</span> a
+                    <span th:text="${#temporals.format(e.dataFim, 'dd/MM/yyyy')}">02/01/2026</span>
+                </td>
+                <td>
+                    <span class="badge" th:text="${e.status}"
+                          th:classappend="${e.status.name() == 'PUBLICADO'} ? 'bg-success' : (${e.status.name() == 'RASCUNHO'} ? 'bg-warning text-dark' : 'bg-secondary')">STATUS</span>
+                </td>
+                <td class="text-end text-nowrap">
+                    <a class="btn btn-sm btn-outline-primary"
+                       th:href="@{/organizador/eventos/{id}/atividades(id=${e.id})}">Atividades</a>
+                    <a class="btn btn-sm btn-outline-secondary" th:if="${e.status.name() != 'ENCERRADO'}"
+                       th:href="@{/organizador/eventos/{id}/editar(id=${e.id})}">Editar</a>
+
+                    <form th:if="${e.status.name() == 'RASCUNHO'}"
+                          th:action="@{/organizador/eventos/{id}/publicar(id=${e.id})}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-outline-success">Publicar</button>
+                    </form>
+                    <form th:if="${e.status.name() == 'PUBLICADO'}"
+                          th:action="@{/organizador/eventos/{id}/encerrar(id=${e.id})}" method="post" class="d-inline"
+                          onsubmit="return confirm('Encerrar este evento? Ele não poderá mais ser editado.');">
+                        <button type="submit" class="btn btn-sm btn-outline-warning">Encerrar</button>
+                    </form>
+                    <form th:if="${e.status.name() == 'RASCUNHO'}"
+                          th:action="@{/organizador/eventos/{id}/excluir(id=${e.id})}" method="post" class="d-inline"
+                          onsubmit="return confirm('Excluir este evento e suas atividades?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(eventos)}">
+                <td colspan="5" class="text-center text-body-secondary">Você ainda não criou nenhum evento.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: rodape}"></div>
+</body>
+</html>
