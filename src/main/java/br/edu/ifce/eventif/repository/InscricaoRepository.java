@@ -11,4 +11,5 @@ public interface InscricaoRepository extends JpaRepository<Inscricao, Long> {
     List<Inscricao> findByAtividade(Atividade atividade);
     boolean existsByUsuarioAndAtividade(Usuario usuario, Atividade atividade);
     long countByAtividade(Atividade atividade);
+    boolean existsByUsuarioEmailAndAtividade(String email, Atividade atividade);
 }

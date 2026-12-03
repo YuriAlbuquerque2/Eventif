@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Minhas inscrições')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: cabecalho}"></div>
+
+<main class="container mt-4">
+    <h2 class="mb-3">Minhas inscrições</h2>
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+            <tr>
+                <th>Evento</th><th>Atividade</th><th>Início</th><th>Carga</th>
+                <th>Presença</th><th class="text-end">Ações</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="i : ${inscricoes}">
+                <td>
+                    <a th:href="@{/eventos/{id}(id=${i.atividade.evento.id})}"
+                       th:text="${i.atividade.evento.titulo}">Evento</a>
+                </td>
+                <td th:text="${i.atividade.titulo}">Atividade</td>
+                <td th:text="${#temporals.format(i.atividade.inicio, 'dd/MM/yyyy HH:mm')}">início</td>
+                <td th:text="${i.atividade.cargaHoraria} + ' h'">2 h</td>
+                <td>
+                    <span class="badge bg-success" th:if="${i.presente}">Presente</span>
+                    <span class="badge bg-danger"
+                          th:if="${!i.presente and #temporals.createNow().isAfter(i.atividade.fim)}">Ausente</span>
+                    <span class="badge bg-secondary"
+                          th:if="${!i.presente and !#temporals.createNow().isAfter(i.atividade.fim)}">Pendente</span>
+                </td>
+                <td class="text-end">
+                    <form th:if="${#temporals.createNow().isBefore(i.atividade.inicio)}"
+                          th:action="@{/participante/inscricoes/{id}/cancelar(id=${i.id})}" method="post"
+                          onsubmit="return confirm('Cancelar esta inscrição?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Cancelar</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(inscricoes)}">
+                <td colspan="6" class="text-center text-body-secondary">
+                    Você ainda não se inscreveu em nenhuma atividade.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: rodape}"></div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head(${evento.titulo})}"></head>
+<body>
+<div th:replace="~{fragments/layout :: cabecalho}"></div>
+
+<main class="container mt-4">
+    <a th:href="@{/}" class="text-decoration-none">&larr; Todos os eventos</a>
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+
+    <div class="my-3">
+        <span class="badge bg-primary mb-2" th:text="${evento.categoria.nome}">Categoria</span>
+        <h1 class="h2" th:text="${evento.titulo}">Título</h1>
+        <p class="text-body-secondary mb-2">
+            <span th:text="${#temporals.format(evento.dataInicio, 'dd/MM/yyyy')}">01/01/2026</span> a
+            <span th:text="${#temporals.format(evento.dataFim, 'dd/MM/yyyy')}">02/01/2026</span>
+            &middot; <span th:text="${evento.local}">Local</span>
+            &middot; Organizado por <span th:text="${evento.organizador.nome}">Organizador</span>
+        </p>
+        <p th:if="${evento.descricao != null}" th:text="${evento.descricao}">Descrição</p>
+    </div>
+
+    <h2 class="h4 mt-4 mb-3">Atividades</h2>
+
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+            <tr>
+                <th>Atividade</th><th>Tipo</th><th>Ministrante</th><th>Horário</th>
+                <th>Carga</th><th>Vagas restantes</th><th class="text-end">Inscrição</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${atividades}">
+                <td th:text="${item.atividade.titulo}">Título</td>
+                <td th:text="${#strings.capitalize(#strings.toLowerCase(item.atividade.tipo.name()))}">Tipo</td>
+                <td th:text="${item.atividade.ministrante}">Ministrante</td>
+                <td>
+                    <span th:text="${#temporals.format(item.atividade.inicio, 'dd/MM HH:mm')}">01/01 19:00</span> -
+                    <span th:text="${#temporals.format(item.atividade.fim, 'HH:mm')}">21:00</span>
+                </td>
+                <td th:text="${item.atividade.cargaHoraria} + ' h'">2 h</td>
+                <td>
+                    <span class="badge" th:classappend="${item.esgotada} ? 'bg-danger' : 'bg-success'"
+                          th:text="${item.vagasRestantes} + ' de ' + ${item.atividade.vagas}">10 de 30</span>
+                </td>
+                <td class="text-end">
+                    <th:block sec:authorize="isAnonymous()">
+                        <a class="btn btn-sm btn-outline-primary" th:href="@{/login}">Entre para se inscrever</a>
+                    </th:block>
+
+                    <th:block sec:authorize="hasRole('PARTICIPANTE')">
+                        <span class="badge bg-primary" th:if="${item.inscrito}">Inscrito</span>
+                        <span class="badge bg-secondary" th:if="${!item.inscrito and item.esgotada}">Esgotada</span>
+                        <form th:if="${!item.inscrito and !item.esgotada}"
+                              th:action="@{/participante/atividades/{id}/inscrever(id=${item.atividade.id})}"
+                              method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-primary">Inscrever-se</button>
+                        </form>
+                    </th:block>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(atividades)}">
+                <td colspan="7" class="text-center text-body-secondary">Este evento ainda não tem atividades.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: rodape}"></div>
+</body>
+</html>

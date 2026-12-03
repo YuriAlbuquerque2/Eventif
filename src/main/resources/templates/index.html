@@ -1,12 +1,62 @@
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Início')}"></head>
+<head th:replace="~{fragments/layout :: head('Eventos')}"></head>
 <body>
 <div th:replace="~{fragments/layout :: cabecalho}"></div>
 
 <main class="container mt-4">
     <div th:replace="~{fragments/layout :: mensagens}"></div>
-    <h1 th:text="${mensagem}">EventIF está no ar!</h1>
+    <h1 class="h3 mb-3">Eventos</h1>
+
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <a class="btn btn-sm" th:href="@{/}"
+           th:classappend="${categoriaSelecionada == null} ? 'btn-primary' : 'btn-outline-primary'">Todas</a>
+        <a class="btn btn-sm" th:each="c : ${categorias}" th:href="@{/(categoria=${c.id})}" th:text="${c.nome}"
+           th:classappend="${categoriaSelecionada == c.id} ? 'btn-primary' : 'btn-outline-primary'">Categoria</a>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 g-3">
+        <div class="col" th:each="e : ${eventos.content}">
+            <div class="card h-100">
+                <div class="card-body">
+                    <span class="badge bg-primary mb-2" th:text="${e.categoria.nome}">Categoria</span>
+                    <h5 class="card-title" th:text="${e.titulo}">Título</h5>
+                    <p class="card-text text-body-secondary mb-1">
+                        <span th:text="${#temporals.format(e.dataInicio, 'dd/MM/yyyy')}">01/01/2026</span> a
+                        <span th:text="${#temporals.format(e.dataFim, 'dd/MM/yyyy')}">02/01/2026</span>
+                        &middot; <span th:text="${e.local}">Local</span>
+                    </p>
+                    <p class="card-text" th:if="${e.descricao != null}"
+                       th:text="${#strings.abbreviate(e.descricao, 140)}">Descrição</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 pb-3">
+                    <a class="btn btn-primary btn-sm" th:href="@{/eventos/{id}(id=${e.id})}">Ver detalhes</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <p class="text-center text-body-secondary mt-4" th:if="${eventos.empty}">
+        Nenhum evento publicado nesta categoria.
+    </p>
+
+    <nav class="mt-4" th:if="${eventos.totalPages > 1}">
+        <ul class="pagination justify-content-center">
+            <li class="page-item" th:classappend="${!eventos.hasPrevious()} ? 'disabled'">
+                <a class="page-link"
+                   th:href="${categoriaSelecionada != null} ? @{/(pagina=${eventos.number - 1}, categoria=${categoriaSelecionada})} : @{/(pagina=${eventos.number - 1})}">Anterior</a>
+            </li>
+            <li class="page-item" th:each="p : ${#numbers.sequence(0, eventos.totalPages - 1)}"
+                th:classappend="${p == eventos.number} ? 'active'">
+                <a class="page-link" th:text="${p + 1}"
+                   th:href="${categoriaSelecionada != null} ? @{/(pagina=${p}, categoria=${categoriaSelecionada})} : @{/(pagina=${p})}">1</a>
+            </li>
+            <li class="page-item" th:classappend="${!eventos.hasNext()} ? 'disabled'">
+                <a class="page-link"
+                   th:href="${categoriaSelecionada != null} ? @{/(pagina=${eventos.number + 1}, categoria=${categoriaSelecionada})} : @{/(pagina=${eventos.number + 1})}">Próxima</a>
+            </li>
+        </ul>
+    </nav>
 </main>
 
 <div th:replace="~{fragments/layout :: rodape}"></div>
