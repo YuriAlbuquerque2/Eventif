@@ -51,7 +51,7 @@ public class DataLoader implements CommandLineRunner {
             LocalDate inicio1 = LocalDate.now().plusDays(7);
             Evento semana = criarEvento("Semana de Computação IFCE",
                     "Palestras, minicursos e oficinas sobre desenvolvimento de software.",
-                    "Auditório Central - IFCE Fortaleza",
+                    "Auditório Central - IFCE Maracanaú",
                     inicio1, inicio1.plusDays(2), computacao, organizador);
             semana.getAtividades().add(criarAtividade(semana, "Abertura: o futuro do desenvolvimento web",
                     TipoAtividade.PALESTRA, "Profa. Ana Souza", inicio1.atTime(19, 0), 2, 30));
@@ -65,7 +65,7 @@ public class DataLoader implements CommandLineRunner {
             LocalDate inicio2 = LocalDate.now().plusDays(20);
             Evento jornada = criarEvento("Jornada de Engenharia",
                     "Jornada com temas de sustentabilidade e prototipagem.",
-                    "Bloco de Engenharia - IFCE Fortaleza",
+                    "Bloco de Engenharia - IFCE Maracanaú",
                     inicio2, inicio2.plusDays(1), engenharia, organizador);
             jornada.getAtividades().add(criarAtividade(jornada, "Sustentabilidade na engenharia moderna",
                     TipoAtividade.PALESTRA, "Prof. Ricardo Alves", inicio2.atTime(18, 0), 2, 40));
