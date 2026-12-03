@@ -43,3 +43,23 @@ html[data-bs-theme="dark"] .navbar-eventif {
 /* botão de tema: mostra a lua no modo claro e o sol no modo escuro */
 html[data-bs-theme="light"] .icone-sol { display: none; }
 html[data-bs-theme="dark"] .icone-lua { display: none; }
+
+/* certificado: sempre "papel branco", mesmo no modo escuro */
+.certificado {
+    background: #fff;
+    color: #212529;
+    border: 8px double #77169b;
+    padding: 2.5rem;
+}
+
+.certificado h1 {
+    color: #77169b;
+    letter-spacing: 0.15em;
+}
+
+/* ao imprimir: esconde menu, rodapé e botões */
+@media print {
+    .navbar, footer, .no-print { display: none !important; }
+    body { background: #fff !important; }
+    main.container { max-width: 100% !important; margin-top: 0 !important; }
+}

@@ -50,8 +50,8 @@ public class AtividadeService {
         return atividadeRepository.findByEventoOrderByInicio(buscarEvento(eventoId, email));
     }
 
-    public Atividade buscarParaEdicao(Long eventoId, Long id, String email) {
-        Evento evento = buscarEventoEditavel(eventoId, email);
+    public Atividade buscar(Long eventoId, Long id, String email) {
+        Evento evento = buscarEvento(eventoId, email);
         Atividade atividade = atividadeRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Atividade não encontrada"));
         // a atividade precisa pertencer ao evento da URL
@@ -59,6 +59,11 @@ public class AtividadeService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Atividade não encontrada");
         }
         return atividade;
+    }
+
+    public Atividade buscarParaEdicao(Long eventoId, Long id, String email) {
+        buscarEventoEditavel(eventoId, email);
+        return buscar(eventoId, id, email);
     }
 
     @Transactional

@@ -40,6 +40,8 @@
                 <td th:text="${a.cargaHoraria} + ' h'">2 h</td>
                 <td th:text="${#lists.size(a.inscricoes)} + ' / ' + ${a.vagas}">0 / 30</td>
                 <td class="text-end text-nowrap">
+                    <a class="btn btn-sm btn-outline-primary"
+                       th:href="@{/organizador/eventos/{eventoId}/atividades/{id}/inscritos(eventoId=${evento.id}, id=${a.id})}">Inscritos</a>
                     <th:block th:if="${evento.status.name() != 'ENCERRADO'}">
                         <a class="btn btn-sm btn-outline-secondary"
                            th:href="@{/organizador/eventos/{eventoId}/atividades/{id}/editar(eventoId=${evento.id}, id=${a.id})}">Editar</a>

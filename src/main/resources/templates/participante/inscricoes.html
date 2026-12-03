@@ -33,6 +33,9 @@
                           th:if="${!i.presente and !#temporals.createNow().isAfter(i.atividade.fim)}">Pendente</span>
                 </td>
                 <td class="text-end">
+                    <a class="btn btn-sm btn-outline-primary"
+                       th:if="${i.presente and i.atividade.evento.status.name() == 'ENCERRADO'}"
+                       th:href="@{/participante/certificados/{id}(id=${i.atividade.evento.id})}">Certificado</a>
                     <form th:if="${#temporals.createNow().isBefore(i.atividade.inicio)}"
                           th:action="@{/participante/inscricoes/{id}/cancelar(id=${i.id})}" method="post"
                           onsubmit="return confirm('Cancelar esta inscrição?');">
